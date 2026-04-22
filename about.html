@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FAQ — SMM COURSE</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">❓</span>
+    <div>
+      <div class="title">FAQ</div>
+      <div class="subtitle">F-pattern + Accordion</div>
+    </div>
+  </div>
+
+  <nav class="nav">
+    <a href="index.html">Басты бет</a>
+    <a href="course.html">Бағдарлама</a>
+    <a class="active" href="about.html">FAQ</a>
+  </nav>
+</header>
+
+<main class="container narrow">
+
+  <h1>Жиі қойылатын сұрақтар</h1>
+  <p class="lead">
+    Пайдаланушы алдымен жоғарыны оқып, кейін сол жақтағы тақырыптарды қарайды.
+  </p>
+
+  <!-- FAQ Accordion (бұрынғы) -->
+  <h2>FAQ</h2>
+
+  <div class="faq-item">
+    <button class="faq-q">Курс кімдерге арналған?</button>
+    <div class="faq-a">SMM-ді 0-ден бастайтындар және Instagram-да клиент тапқысы келетіндерге.</div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-q">Нәтиже қандай болады?</button>
+    <div class="faq-a">Контент жоспар, портфолио және алғашқы клиентке шығу қадамдары.</div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-q">Сабақ форматы қалай?</button>
+    <div class="faq-a">Видео + тапсырма + кері байланыс.</div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-q">Қанша уақытқа созылады?</button>
+    <div class="faq-a">4 апта.</div>
+  </div>
+
+
+  <!-- =========================
+       SELECT ТҮРІМЕН ВИКТОРИНА
+       ========================= -->
+
+  <div class="card">
+    <h2>Қысқа тест (Select түрі)</h2>
+
+    <form id="faqQuiz">
+
+      <p><strong>1. Курс қанша апта?</strong></p>
+      <select id="s1">
+        <option value="">Таңдаңыз</option>
+        <option value="1">2 апта</option>
+        <option value="2">3 апта</option>
+        <option value="3">4 апта</option>
+        <option value="4">6 апта</option>
+      </select>
+
+      <p><strong>2. Курс форматы қандай?</strong></p>
+      <select id="s2">
+        <option value="">Таңдаңыз</option>
+        <option value="1">Тек теория</option>
+        <option value="2">Видео + тапсырма</option>
+        <option value="3">Кітап оқу</option>
+        <option value="4">Тек вебинар</option>
+      </select>
+
+      <p><strong>3. Курс нәтижесінде не болады?</strong></p>
+      <select id="s3">
+        <option value="">Таңдаңыз</option>
+        <option value="1">Контент жоспар</option>
+        <option value="2">Ойын жасау</option>
+        <option value="3">Фото өңдеу</option>
+        <option value="4">Сайт жасау</option>
+      </select>
+
+      <p><strong>4. FAQ бөлімі не үшін керек?</strong></p>
+      <select id="s4">
+        <option value="">Таңдаңыз</option>
+        <option value="1">Сату үшін</option>
+        <option value="2">Жиі сұрақтарға жауап беру</option>
+        <option value="3">Видео қою</option>
+        <option value="4">Баға көрсету</option>
+      </select>
+
+      <br><br>
+      <button type="button" onclick="checkFAQQuiz()">Тексеру</button>
+    </form>
+
+    <p id="faqResult"></p>
+  </div>
+
+</main>
+
+<footer class="footer">
+  <span>© SMM Course</span>
+</footer>
+
+<script src="accordion.js"></script>
+<script src="tracking.js"></script>
+
+<script>
+function checkFAQQuiz(){
+  let score = 0;
+
+  if(document.getElementById("s1").value === "3") score++;
+  if(document.getElementById("s2").value === "2") score++;
+  if(document.getElementById("s3").value === "1") score++;
+  if(document.getElementById("s4").value === "2") score++;
+
+  document.getElementById("faqResult").innerText =
+    "Нәтиже: " + score + " / 4";
+}
+</script>
+
+</body>
+</html>

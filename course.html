@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Бағдарлама — SMM COURSE</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<header class="topbar hot">
+  <div class="brand">
+    <span class="logo">🧾</span>
+    <div>
+      <div class="title">Бағдарлама</div>
+      <div class="subtitle">Layer-cake pattern</div>
+    </div>
+  </div>
+
+  <nav class="nav">
+    <a href="index.html">Басты бет</a>
+    <a class="active" href="course.html">Бағдарлама</a>
+    <a href="about.html">FAQ</a>
+  </nav>
+</header>
+
+<main class="container narrow">
+
+  <h1>Курс бағдарламасы (4 апта)</h1>
+  <p class="lead">
+    Layer-cake үлгісі: тақырып → қысқа түсінік → блоктар → қорытынды.
+  </p>
+
+  <div class="card">
+    <h2>1-апта — Негізі</h2>
+    <ul class="bullets">
+      <li>Ниша таңдау + мақсат</li>
+      <li>Профиль упаковка</li>
+      <li>Контент бағыттары</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>2-апта — Контент</h2>
+    <ul class="bullets">
+      <li>30 күндік контент-план</li>
+      <li>Сторис сценарий + прогрев</li>
+      <li>Reels идеялар</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>3-апта — Сату</h2>
+    <ul class="bullets">
+      <li>Оффер жасау</li>
+      <li>Баға қою</li>
+      <li>Сату сторис + CTA</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>4-апта — Клиент + портфолио</h2>
+    <ul class="bullets">
+      <li>Клиентпен сөйлесу</li>
+      <li>Кейс жинау</li>
+      <li>Портфолио және нәтиже</li>
+    </ul>
+  </div>
+
+  <!-- ======================
+       ВИКТОРИНА БӨЛІМІ
+       ====================== -->
+
+  <div class="card">
+    <h2>Қысқа тест</h2>
+
+    <form id="courseQuiz">
+
+      <p><strong>1. Курс неше аптаға созылады?</strong></p>
+      <label><input type="radio" name="cq1" value="1"> 2 апта</label><br>
+      <label><input type="radio" name="cq1" value="2"> 3 апта</label><br>
+      <label><input type="radio" name="cq1" value="3"> 4 апта</label><br>
+      <label><input type="radio" name="cq1" value="4"> 6 апта</label><br>
+
+      <p><strong>2. 2-аптада не оқытылады?</strong></p>
+      <label><input type="radio" name="cq2" value="1"> Сату</label><br>
+      <label><input type="radio" name="cq2" value="2"> Контент</label><br>
+      <label><input type="radio" name="cq2" value="3"> Портфолио</label><br>
+      <label><input type="radio" name="cq2" value="4"> Баға қою</label><br><br>
+
+      <button type="button" onclick="checkCourseQuiz()">Тексеру</button>
+    </form>
+
+    <p id="courseResult"></p>
+  </div>
+
+</main>
+
+<footer class="footer">
+  <span>© SMM Course</span>
+</footer>
+
+<script>
+function checkCourseQuiz(){
+  let score = 0;
+
+  if(document.querySelector('input[name="cq1"]:checked')?.value === "3") score++;
+  if(document.querySelector('input[name="cq2"]:checked')?.value === "2") score++;
+
+  document.getElementById("courseResult").innerText =
+    "Нәтиже: " + score + " / 2";
+}
+</script>
+
+</body>
+</html>

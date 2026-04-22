@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<title>Регистрация</title>
+<style>
+    body {
+        background: #111827;
+        color: white;
+        font-family: Arial, sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        padding: 20px;
+        margin: 0;
+    }
+    .box {
+        width: 100%;
+        max-width: 400px;
+        background: #1f2937;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    }
+    h2 { text-align: center; margin-bottom: 20px; }
+    input {
+        width: 100%;
+        padding: 10px;
+        margin: 8px 0;
+        background: #374151;
+        border: 1px solid #4b5563;
+        border-radius: 6px;
+        color: white;
+        box-sizing: border-box;
+    }
+    button {
+        width: 100%;
+        padding: 12px;
+        background: #2563eb;
+        color: white;
+        border: none;
+        margin-top: 15px;
+        cursor: pointer;
+        border-radius: 6px;
+        font-weight: bold;
+    }
+    button:hover { background: #1d4ed8; }
+    .success { color: #22c55e; display: block; margin-top: 10px; text-align: center; }
+    .error { color: #ef4444; display: block; margin-top: 10px; text-align: center; }
+
+    /* ✅ Таймер стилі */
+    .timer {
+        position: fixed;
+        top: 16px;
+        right: 16px;
+        background: rgba(255,255,255,.08);
+        border: 1px solid rgba(255,255,255,.12);
+        padding: 8px 12px;
+        border-radius: 10px;
+        font-size: 14px;
+        backdrop-filter: blur(6px);
+    }
+</style>
+</head>
+<body>
+
+<div class="timer" id="timer">⏱ 0 сек</div>
+
+<div class="box">
+    <h2>Регистрация</h2>
+
+    <input id="name" type="text" placeholder="Аты">
+    <input id="surname" type="text" placeholder="Фамилия">
+    <input id="age" type="number" placeholder="Жасы">
+    <input id="city" type="text" placeholder="Қаласы">
+    <input id="phone" type="text" placeholder="Байланыс телефон">
+    <input id="job" type="text" placeholder="Немен айналысады">
+    <input id="login" type="text" placeholder="Логин">
+    <input id="password" type="password" placeholder="Пароль">
+
+    <p id="message"></p>
+
+    <button onclick="register()">Тіркелу</button>
+
+    <p style="margin-top:15px; text-align: center;">
+        Аккаунтың бар ма?
+        <a href="login.html" style="color:#60a5fa; text-decoration: none;">Вход</a>
+    </p>
+</div>
+
+<script>
+    /* ✅ Таймер логикасы */
+    const startTime = Date.now();
+    const timerEl = document.getElementById("timer");
+    let timerInterval = setInterval(() => {
+        const sec = Math.floor((Date.now() - startTime) / 1000);
+        const m = Math.floor(sec / 60);
+        const s = sec % 60;
+        timerEl.textContent = (m > 0) ? `⏱ ${m} мин ${s} сек` : `⏱ ${s} сек`;
+    }, 1000);
+
+    /* ✅ Регистрация логикасы (Базаға жіберу) */
+    async function register() {
+        const userData = {
+            name: document.getElementById("name").value,
+            surname: document.getElementById("surname").value,
+            age: document.getElementById("age").value,
+            city: document.getElementById("city").value,
+            phone: document.getElementById("phone").value,
+            job: document.getElementById("job").value,
+            login: document.getElementById("login").value,
+            password: document.getElementById("password").value
+        };
+
+        // Тексеру
+        if (Object.values(userData).some(val => !val)) {
+            document.getElementById("message").innerHTML = "<span class='error'>Барлық өрістерді толтыр!</span>";
+            return;
+        }
+
+        try {
+            // Серверге сұраныс жіберу
+            const response = await fetch('/register', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(userData)
+            });
+
+            const result = await response.json();
+
+            if (response.ok) {
+                // Таймерді тоқтату
+                clearInterval(timerInterval);
+                const sec = Math.floor((Date.now() - startTime) / 1000);
+                
+                alert("Сіз регистрацияны толтыруға " + sec + " секунд жұмсадыңыз!");
+                document.getElementById("message").innerHTML = "<span class='success'>Базаға сәтті сақталды! Енді кіруге болады.</span>";
+                
+                // localStorage-қа сақтау (келесі бетте қолдану үшін)
+                localStorage.setItem("login", userData.login);
+            } else {
+                document.getElementById("message").innerHTML = `<span class='error'>${result.error}</span>`;
+            }
+        } catch (e) {
+            document.getElementById("message").innerHTML = "<span class='error'>Серверге қосылу мүмкін емес! Сервер қосулы ма?</span>";
+        }
+    }
+</script>
+
+</body>
+</html>

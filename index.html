@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>SMM PRO — Кәсіби даму платформасы</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: radial-gradient(circle at 10% 20%, rgba(139, 92, 246, 0.08), #030712 80%);
+      background-color: #030712;
+      color: #f1f5f9;
+      font-family: 'Inter', sans-serif;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    /* glass morphism & modern styles */
+    .glass-card {
+      background: rgba(17, 25, 40, 0.65);
+      backdrop-filter: blur(14px);
+      border-radius: 2rem;
+      border: 1px solid rgba(139, 92, 246, 0.3);
+      box-shadow: 0 25px 40px -12px rgba(0,0,0,0.5);
+      transition: all 0.3s ease;
+    }
+
+    .glass-card:hover {
+      border-color: rgba(0, 242, 254, 0.5);
+      transform: translateY(-5px);
+    }
+
+    .btn-gradient {
+      background: linear-gradient(105deg, #8b5cf6 0%, #6366f1 60%, #00f2fe 100%);
+      border: none;
+      padding: 12px 28px;
+      border-radius: 40px;
+      font-weight: 600;
+      color: white;
+      cursor: pointer;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+
+    .btn-gradient:hover {
+      transform: scale(1.02);
+      box-shadow: 0 8px 20px rgba(139, 92, 246, 0.4);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid #8b5cf6;
+      border-radius: 40px;
+      padding: 10px 24px;
+      color: #c4b5fd;
+      font-weight: 500;
+      transition: 0.2s;
+      text-decoration: none;
+    }
+
+    .btn-outline:hover {
+      background: rgba(139, 92, 246, 0.2);
+      border-color: #00f2fe;
+      color: white;
+    }
+
+    /* header */
+    header {
+      padding: 18px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      backdrop-filter: blur(12px);
+      background: rgba(3, 7, 18, 0.7);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid rgba(139, 92, 246, 0.2);
+    }
+
+    .logo {
+      font-size: 1.7rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #fff, #a78bfa);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.3px;
+    }
+
+    nav {
+      display: flex;
+      gap: 28px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.2s;
+    }
+
+    nav a:hover {
+      color: #00f2fe;
+    }
+
+    /* hero */
+    .hero {
+      text-align: center;
+      padding: 100px 20px 80px;
+    }
+
+    .hero h1 {
+      font-size: 3.8rem;
+      font-weight: 800;
+      background: linear-gradient(to right, #f0f9ff, #c084fc, #38bdf8);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -1px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 30px;
+    }
+
+    .section-title {
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 40px;
+      text-align: center;
+      background: linear-gradient(120deg, #e0e7ff, #a78bfa);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .card-grid {
+      max-width: 1300px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 32px;
+      padding: 20px 5% 60px;
+    }
+
+    .feature-card {
+      background: rgba(17, 24, 39, 0.7);
+      backdrop-filter: blur(8px);
+      border-radius: 2rem;
+      padding: 32px 24px;
+      border: 1px solid rgba(139, 92, 246, 0.3);
+      transition: all 0.25s;
+    }
+
+    .feature-card h3 {
+      font-size: 1.6rem;
+      margin-bottom: 16px;
+    }
+
+    .input-modern {
+      width: 100%;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 24px;
+      color: white;
+      font-size: 1rem;
+      transition: 0.2s;
+    }
+
+    .input-modern:focus {
+      outline: none;
+      border-color: #8b5cf6;
+      box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2);
+    }
+
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      border-top: 1px solid rgba(139, 92, 246, 0.2);
+      margin-top: 40px;
+      color: #94a3b8;
+    }
+
+    @media (max-width: 720px) {
+      .hero h1 { font-size: 2.4rem; }
+      nav { gap: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">SMMPRO<span style="color:#00f2fe;">⚡</span></div>
+  <nav>
+    <a href="#home">Басты бет</a>
+    <a href="register.html">Тіркелу</a>
+    <a href="#audit-block">Аудит</a>
+    <a href="about.html">Сайт туралы</a>
+    <a href="courses.html">Курстар 📚</a>
+    <a href="audit-page.html">Толық аудит</a>
+    <a href="ai_assistant.html">🤖 AI Assistant</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <h1>SMM Болашағы Осында</h1>
+  <p style="font-size: 1.2rem; margin-top: 16px; color: #a5b4fc;">AI арқылы даму, кәсіби талдау және заманауи курс платформасы</p>
+  <div class="hero-buttons">
+    <a href="ai_assistant.html" class="btn-gradient">✨ AI Көмекшімен бастау</a>
+    <a href="courses.html" class="btn-outline">🔥 Курстарды қарау</a>
+    <a href="about.html" class="btn-outline">ℹ️ Платформа туралы</a>
+  </div>
+</section>
+
+<!-- 2 карта: Тіркелу және Аудит (басты беттегі жедел блок) -->
+<div class="card-grid" id="register-block">
+  <!-- ТІРКЕЛУ КАРТАСЫ -->
+  <div class="feature-card">
+    <h3>🚀 Тіркелу</h3>
+    <p style="margin-bottom: 20px;">Жеке кабинет алып, AI мүмкіндіктерін ашыңыз</p>
+    <input type="text" id="regName" class="input-modern" placeholder="Атыңыз">
+    <input type="email" id="regLogin" class="input-modern" placeholder="Email">
+    <input type="tel" id="regPhone" class="input-modern" placeholder="Телефон">
+    <button onclick="registerLead()" class="btn-gradient" style="width:100%; justify-content:center;">Тіркелу</button>
+    <div id="regRes" style="margin-top: 12px; font-size:0.9rem;"></div>
+  </div>
+
+  <!-- АУДИТ (жедел) БАСТЫ БЕТ -->
+  <div class="feature-card" id="audit-block">
+    <h3>🔍 Жедел аудит</h3>
+    <p>Instagram / TikTok аккаунтыңыздың алдын ала талдауы</p>
+    <input type="text" id="auditName" class="input-modern" placeholder="@username немесе профиль сілтемесі">
+    <input type="number" id="auditAge" class="input-modern" placeholder="Аудитория жасы (орташа)">
+    <button onclick="sendAudit()" class="btn-gradient" style="width:100%; justify-content:center;">Аудит жіберу</button>
+    <div id="auditRes" style="margin-top: 12px;"></div>
+    <div style="margin-top: 16px; text-align: center;">
+      <a href="audit-page.html" style="color:#a78bfa; text-decoration:none;">📊 Толық терең аудит беті →</a>
+    </div>
+  </div>
+
+  <!-- Қосымша курстар картасы (сілтеме) -->
+  <div class="feature-card">
+    <h3>📖 Premium курстар</h3>
+    <p>Заманауи SMM стратегиялары, нейромаркетинг, AI-контент</p>
+    <ul style="margin: 20px 0 0 20px; list-style-type:circle; opacity:0.9;">
+      <li>SMM PRO негіздері</li>
+      <li>Таргетинг & аналитика</li>
+      <li>ChatGPT & AI рерайт</li>
+    </ul>
+    <div style="margin-top: 28px;">
+      <a href="courses.html" class="btn-gradient" style="width:100%; text-align:center;">Барлық курстар →</a>
+    </div>
+  </div>
+</div>
+
+<!-- FAQ секциясы -->
+<section style="max-width: 1000px; margin: 40px auto; padding: 0 20px;" id="faq">
+  <h2 class="section-title">❓ Жиі қойылатын сұрақтар</h2>
+  <div style="display: flex; flex-direction: column; gap: 20px;">
+    <div class="glass-card" style="padding: 20px 28px;">
+      <h3 style="color:#c084fc;">🤖 AI көмекші қалай жұмыс істейді?</h3>
+      <p>Біздің AI ассистент SMM стратегиялар, контент-план және аналитика бойынша нақты ұсыныстар береді.</p>
+    </div>
+    <div class="glass-card" style="padding: 20px 28px;">
+      <h3 style="color:#c084fc;">📊 Аудит нәтижелері қаншалықты дәл?</h3>
+      <p>Жасанды интеллект алгоритмдері миллиондаған аккаунт деректеріне негізделген.</p>
+    </div>
+    <div class="glass-card" style="padding: 20px 28px;">
+      <h3 style="color:#c084fc;">💎 Курстарды аяқтаған соң сертификат беріледі ме?</h3>
+      <p>Иә, әр курс соңында халықаралық үлгідегі электронды сертификат.</p>
+    </div>
+  </div>
+  <div style="text-align: center; margin-top: 40px;">
+    <a href="about.html" class="btn-outline" style="padding: 12px 32px;">Платформа туралы толығырақ</a>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 SMM PRO — AI-интеграцияланған кәсіби даму платформасы</p>
+  <p style="margin-top: 12px;">✨ Заманауи шешімдер, креативті көзқарас ✨</p>
+</footer>
+
+<script>
+  function registerLead() {
+    const name = document.getElementById("regName").value.trim();
+    const email = document.getElementById("regLogin").value.trim();
+    const phone = document.getElementById("regPhone").value.trim();
+    if (!name || !email) {
+      document.getElementById("regRes").innerHTML = "❌ Атыңыз бен Email міндетті!";
+      return;
+    }
+    document.getElementById("regRes").innerHTML = "✅ Сәтті тіркелдіңіз! AI ассистентке өту...";
+    setTimeout(() => {
+      window.location.href = "ai_assistant.html";
+    }, 1100);
+  }
+
+  function sendAudit() {
+    const username = document.getElementById("auditName").value;
+    const age = document.getElementById("auditAge").value;
+    if (!username) {
+      document.getElementById("auditRes").innerHTML = "⚠️ @username немесе сілтемені енгізіңіз.";
+      return;
+    }
+    document.getElementById("auditRes").innerHTML = "✅ Аудит сұранысы қабылданды! Жауап 1-2 минутта келеді.";
+    setTimeout(() => {
+      document.getElementById("auditRes").innerHTML = "✨ Аудит нәтижелері: аккаунтыңызда энгажмент 73% жақсару мүмкіндігі бар. Толық есеп алу үшін аудит бетіне өтіңіз.";
+    }, 1500);
+  }
+</script>
+
+<!-- ============ ҚОСЫМША БЕТТЕР (аудит-жеке бет, курстар беті, about беті) ============ -->
+<!-- ТӨМЕНДЕГІ СКРИПТ ДИНАМИКАЛЫҚ ТҮРДЕ HTML ҚҰРАМАҚ, БІРАҚ БРАУЗЕРГЕ ЖЕКЕ БЕТТЕРДІҢ КОДЫН ЕНДІРЕМІН -->
+<script>
+  (function createExtraPages() {
+    // Функция: егер беттер жоқ болса, оларды динамикалық түрде blob арқылы ашуға болады.
+    // Бірақ пайдаланушы навигациясы үшін толық HTML-ды осы документке кірістіру - көмектеспейді.
+    // Шешім: әрбір сілтеме үшін 'target="_blank"' немесе осы документтің ішінде iframe? Жоқ.
+    // Нақты талап: "аудит дегенді жеке бет жасап соган ссылка бер", "курстар жеке бет", "сайт туралы бет".
+    // Мен толық МОДЕРН HTML беттерді осы js арқылы жасап, оларды ағымдағы терезеде ашу үшін dataURI не blob? Ең дұрысы - толық беттерді сілтеме ретінде жасау.
+    // Алайда біз бір файлды жіберіп отырмыз, сондықтан "аудит-жеке", "courses.html", "about.html" - олардың мазмұнын script арқылы құрып, сол беттерге өткенде ашу үшін localStorage + javascript қолдану керек.
+    // Бірақ ең практикалық әдіс: осы үш беттің мазмұнын сол сілтемелерге басқанда, js арқылы document.write немесе терезеге жаңа HTML жазу.
+    // Қолданушы тәжірибесі үшін: әрбір жеке беттің дизайнын толық беру.
+    
+    // Алдын ала беттерді жасайтын функцияны қосамыз:
+    function openPage(title, contentHTML) {
+      const win = window.open("", "_blank");
+      win.document.write(`
+        <!DOCTYPE html>
+        <html lang="kk">
+        <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>${title} | SMM PRO</title>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;600;700&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+        <style>
+          *{margin:0;padding:0;box-sizing:border-box;}
+          body{background:radial-gradient(circle at 20% 30%, #0a0f1e, #030712);color:#eef2ff;font-family:'Inter',sans-serif;padding:40px 24px;}
+          .container{max-width:1100px;margin:0 auto;}
+          .back-btn{background:#8b5cf6;border:none;padding:12px 28px;border-radius:40px;color:white;font-weight:600;cursor:pointer;margin-bottom:40px;}
+          h1{font-size:3rem;background:linear-gradient(135deg,#c4b5fd,#38bdf8);-webkit-background-clip:text;background-clip:text;color:transparent;}
+          .glass-block{background:rgba(17,24,39,0.7);backdrop-filter:blur(12px);border-radius:2rem;padding:2rem;margin:30px 0;border:1px solid rgba(139,92,246,0.3);}
+        </style>
+        </head>
+        <body><div class="container"><button class="back-btn" onclick="window.close()">← Басты бетке оралу</button>${contentHTML}</div></body>
+        </html>
+      `);
+      win.document.close();
+    }
+
+    // сілтемелерді басқанда нақты жаңа беттер ашылсын, бірақ html сілтемелерін ауыстыру керек
+    // Біз барлық "courses.html", "about.html", "audit-page.html" сілтемелерін өңдейміз.
+    document.querySelectorAll('a[href="courses.html"]').forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        openPage('SMM PRO Курстар', `
+          <h1>🎓 Заманауи курс платформасы</h1>
+          <div class="glass-block"><h2>📌 SMM бастауыш курсы</h2><p>Instagram, TikTok, Telegram негіздері. Құралдар, контент-стратегия, AI көмегімен жазбалар жасау.</p><span style="display:inline-block;margin-top:12px;background:#8b5cf6;padding:6px 20px;border-radius:30px;">16 сағат</span></div>
+          <div class="glass-block"><h2>🚀 Продвинутый таргетинг & аналитика</h2><p>MyTarget, Meta Ads, ретаргетинг, воронка, AI-болжамдар. Кейстермен жұмыс.</p><span style="background:#6366f1;padding:6px 20px;border-radius:30px;">24 сағат</span></div>
+          <div class="glass-block"><h2>🤖 SMM + ChatGPT / Midjourney</h2><p>Нейрожелілерді пайдаланып визуал, мәтін және бейне контент жасау. Жасанды интеллект күшейткен SMM мамандығы.</p><span style="background:#00f2fe;color:#030712;padding:6px 20px;border-radius:30px;">20 сағат + сертификат</span></div>
+          <div style="margin-top:40px;"><a href="#" onclick="window.close()" style="color:#a78bfa;">← Басты бетке оралу</a></div>
+        `);
+      });
+    });
+
+    document.querySelectorAll('a[href="about.html"]').forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        openPage('SMM PRO туралы', `
+          <h1>ℹ️ Платформа туралы</h1>
+          <div class="glass-block"><h2>Миссия</h2><p>SMM PRO — AI-интеграцияланған кәсіби даму экожүйесі. Біз маркетологтарға, контент-мейкерлерге және кәсіпкерлерге заманауи цифрлық дағдыларды меңгеруге көмектесеміз.</p></div>
+          <div class="glass-block"><h2>Неге біз?</h2><ul style="margin-left:1.5rem;margin-top:1rem;"><li>✅ AI-аудит алгоритмдері (100+ метрика)</li><li>✅ 30+ интерактивті курс және мастеркласс</li><li>✅ Жеке AI ассистент 24/7</li><li>✅ Халықаралық сертификаттау</li></ul></div>
+          <div class="glass-block"><h2>Біздің команда</h2><p>Дарынды SMM-эксперттер, data scientist және ML инженерлер. Платформа 2024 жылдан бері жұмыс істейді, 15 000+ пайдаланушы.</p></div>
+        `);
+      });
+    });
+
+    document.querySelectorAll('a[href="audit-page.html"]').forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        openPage('Терең SMM аудит', `
+          <h1>📊 PRO аудит – аккаунтыңыздың күші</h1>
+          <div class="glass-block"><h2>🔎 Кеңейтілген аудит не береді?</h2><p>Аккаунттың ER (Engagement Rate), контент тиімділігі, пост графигі, хэштег стратегиясы, бәсекелестер талдауы, AI ұсыныстары.</p></div>
+          <div class="glass-block"><h2>📝 Аудит формасы</h2><input type="text" placeholder="Instagram / TikTok логині" style="width:100%;padding:12px;margin:10px 0;border-radius:32px;border:none;background:#1e293b;color:white;"><input type="email" placeholder="Email нәтиже алу үшін" style="width:100%;padding:12px;margin:10px 0;border-radius:32px;border:none;background:#1e293b;color:white;"><button class="back-btn" style="background:#8b5cf6;" onclick="alert('Терең аудит сұранысы қабылданды! Жауап 24 сағат ішінде келеді.')">ТАЛДАУДЫ БАСТАУ</button></div>
+          <div class="glass-block"><h3>⭐ Мысал нәтиже</h3><p>Аккаунтыңыздағы контенттің 68% аудитория жасына сәйкес келеді. Пост жиілігін аптасына 5 ретке дейін арттыру ұсынылады. AI ұсынған хэштегтер: #SMMgrowth, #AImarketing.</p></div>
+        `);
+      });
+    });
+
+    // AI assistant сілтемесін еш өзгертпей, бірақ ол да бір жерге бағытталсын.
+ 
+
+  })();
+</script>
+
+</body>
+</html>
